@@ -6,108 +6,113 @@
   <title>Cat's Coffee - Member App</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
-    :root {
-      --bg-color: #F5F0EB; 
-      --primary-color: #4A3525; 
-      --accent-color: #D4A373; 
-      --card-bg: #FFFFFF;
-    }
-
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--primary-color);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 20px;
-      box-sizing: border-box;
-    }
-
-    /* 🚪 登录/注册大厅 */
-    #auth-wrapper {
-      background: var(--card-bg);
-      border-radius: 20px;
-      box-shadow: 0 15px 35px rgba(74, 53, 37, 0.15);
-      width: 100%;
-      max-width: 380px; 
-      padding: 40px 30px;
-      box-sizing: border-box;
-      text-align: center;
-    }
-
-    #auth-wrapper h2 { margin-top: 0; font-size: 28px; }
-    #auth-wrapper p { color: #888; font-size: 14px; margin-bottom: 25px; }
-
-    /* Google 一键登录按钮 */
-    .btn-google {
-      width: 100%; padding: 14px; font-size: 16px; border: 1px solid #ccc;
-      border-radius: 10px; cursor: pointer; color: #444; font-weight: bold;
-      background-color: white; display: flex; justify-content: center;
-      align-items: center; gap: 10px; transition: all 0.2s ease;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-bottom: 15px;
-    }
-    .btn-google:active { transform: scale(0.98); background-color: #f9f9f9; }
-
-    /* "OR" 分割线 */
-    .divider { display: flex; align-items: center; text-align: center; margin: 20px 0; color: #aaa; font-size: 12px; }
-    .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid #eee; }
-    .divider:not(:empty)::before { margin-right: 15px; }
-    .divider:not(:empty)::after { margin-left: 15px; }
-
-    /* 表单输入框 */
-    .input-field {
-      width: 100%; padding: 12px; margin: 8px 0; border: 2px solid #E0D5C1;
-      border-radius: 8px; font-size: 15px; outline: none; box-sizing: border-box;
-    }
-    .input-field:focus { border-color: var(--accent-color); }
-
-    .btn {
-      width: 100%; padding: 14px; font-size: 16px; margin: 15px 0 10px 0;
-      border: none; border-radius: 10px; cursor: pointer; color: white;
-      font-weight: bold; transition: all 0.2s ease; background-color: var(--primary-color);
-    }
-    .btn:active { transform: scale(0.98); }
-    
-    .switch-link { color: var(--accent-color); font-size: 14px; cursor: pointer; text-decoration: underline; margin-top: 5px; display: inline-block;}
-    
-    #register-form { display: none; }
-    #auth-error { color: red; font-size: 13px; margin-top: 15px; display: none; }
-
-    /* ☕ 垂直版数字会员卡 (Vertical App) */
-    #app-wrapper {
-      display: none; 
-      flex-direction: column; 
-      background: var(--card-bg);
-      border-radius: 20px;
-      box-shadow: 0 15px 35px rgba(74, 53, 37, 0.15);
-      overflow: hidden;
-      max-width: 380px; 
-      width: 100%;
-    }
-
-    .top-panel { background-color: var(--primary-color); color: white; padding: 35px 20px 25px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; }
-    .brand-name { font-size: 26px; font-weight: bold; margin-bottom: 5px; letter-spacing: 1px; }
-    .welcome-text { font-size: 15px; color: var(--accent-color); margin-bottom: 20px; }
-    .qr-box { background: white; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 15px;}
-    .btn-logout { background-color: transparent; border: 1px solid #D4A373; color: #D4A373; padding: 6px 16px; border-radius: 20px; font-size: 12px; cursor: pointer; margin-top: 5px;}
-    .btn-logout:hover { background-color: rgba(212, 163, 115, 0.1); }
-
-    .bottom-panel { padding: 30px 20px; display: flex; flex-direction: column; align-items: center; }
-    .status-text { font-size: 20px; font-weight: bold; margin-bottom: 20px; text-align: center; }
-    .stamp-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
-    .stamp-circle { aspect-ratio: 1 / 1; width: 45px; border: 3px dashed #E0D5C1; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 22px; transition: all 0.3s ease; }
-    .stamp-circle.active { border: 3px solid var(--accent-color); background-color: var(--accent-color); color: white; transform: scale(1.05); box-shadow: 0 4px 10px rgba(212, 163, 115, 0.4); }
-    .reward-msg { text-align: center; font-size: 14px; color: #888; min-height: 20px; }
+    :root{--sage:#BFC1A9;--cream:#F7F1E3;--ink:#2B201A;--olive:#7C8148;--brown:#A9825F;--pink:#E89B8B}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100dvh;display:flex;justify-content:center;padding:max(28px,env(safe-area-inset-top)) 16px max(48px,env(safe-area-inset-bottom));background:var(--sage) radial-gradient(rgba(255,255,255,.3) 2px,transparent 3px) 0 0/44px 44px;font-family:Nunito,system-ui,sans-serif;color:var(--ink)}
+    h1,.fun,.chip b,.stats b{font-family:Fredoka,system-ui,sans-serif}
+    h1{margin:0;font-size:30px;line-height:1}
+    #auth-wrapper,#app-wrapper{width:100%;max-width:400px}
+    .card,#auth-wrapper{background:var(--cream);border:3px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink);padding:24px 22px}
+    #auth-wrapper{text-align:center;align-self:flex-start;margin-top:56px}
+    #auth-wrapper .mark{width:112px;margin:-62px auto 8px;transform:rotate(-4deg)}
+    #auth-wrapper p{margin:6px 0 20px;color:#5b4b3f}
+    .mark{display:block}
+    .btn-google,.btn{width:100%;padding:13px;font:800 16px Nunito,sans-serif;border:3px solid var(--ink);border-radius:14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+    .btn-google{background:#fff;color:var(--ink);display:flex;justify-content:center;align-items:center;gap:10px}
+    .btn{background:var(--olive);color:var(--cream);margin:14px 0 10px}
+    .btn-google:active,.btn:active{transform:translate(3px,3px);box-shadow:none}
+    .divider{display:flex;align-items:center;margin:18px 0;color:#6b5a4d;font-size:12px}
+    .divider::before,.divider::after{content:'';flex:1;border-bottom:2px dashed #cdbfa6}
+    .divider::before{margin-right:12px}.divider::after{margin-left:12px}
+    .input-field{width:100%;padding:12px;margin:6px 0;border:2px solid var(--ink);border-radius:12px;font:600 16px Nunito,sans-serif;background:#fff;outline:none}
+    .input-field:focus,.btn:focus-visible,.btn-google:focus-visible{box-shadow:0 0 0 3px var(--pink)}
+    .switch-link{color:#5d6135;font-weight:800;font-size:14px;cursor:pointer;text-decoration:underline}
+    #register-form{display:none}
+    #auth-error{color:#b3261e;font-size:13px;margin-top:14px;display:none}
+    #app-wrapper{display:none;flex-direction:column;gap:16px}
+    .hero{text-align:center;margin-top:56px}
+    .hero .mark{width:118px;margin:-62px auto 6px;transform:rotate(-4deg)}
+    .member{margin-top:14px;font-weight:800;font-size:14px}.member b{font:600 22px Fredoka,sans-serif;letter-spacing:.08em;margin-left:8px}
+    .welcome{margin-top:6px;font-weight:800;color:#5d6135}
+    .qr-box{display:inline-block;background:#fff;padding:12px;border:3px dashed var(--ink);border-radius:18px}
+    .hint{margin:10px 0 0;font-size:13px;color:#5b4b3f}
+    .chips{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .chip{background:var(--pink);border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:12px 14px;transform:rotate(-1.5deg)}
+    .chip.alt{background:#E6D08A;transform:rotate(1.5deg)}
+    .chip span{display:block;font-size:13px;font-weight:800}
+    .chip b{font-size:34px;line-height:1.1}
+    .ticket{display:flex;flex-direction:column;align-items:center;padding:16px;text-align:center;background:var(--olive);color:var(--cream);border:3px dashed var(--ink);border-radius:18px;animation:wiggle 1.8s ease-in-out infinite}
+    .ticket[hidden]{display:none}
+    .ticket b{font:600 22px Fredoka,sans-serif}
+    @keyframes wiggle{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+    .stamps{text-align:center}
+    .status-text{font-size:22px;font-weight:600;margin-bottom:16px}
+    .stamp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+    .stamp{aspect-ratio:1;border:2.5px dashed #b8a98c;border-radius:50%;display:grid;place-items:center;color:#cdbfa6}
+    .stamp small{font:800 12px Nunito,sans-serif;color:#7a5a3a}
+    .stamp .paw{width:55%;fill:currentColor}
+    .stamp.on{background:var(--olive);border:3px solid var(--ink);color:var(--cream);transform:rotate(var(--r));animation:pop .4s both;animation-delay:calc(var(--i)*45ms)}
+    @keyframes pop{from{transform:scale(.2) rotate(var(--r));opacity:0}}
+    .reward-msg{margin-top:16px;font-size:14px;font-weight:800;color:#5b4b3f}
+    .info details{background:var(--cream);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px;margin-bottom:12px;font-size:14px}
+    .info summary{font:600 17px Fredoka,sans-serif;cursor:pointer}
+    .info p{margin:10px 0 0}
+    .info ol{list-style:none;counter-reset:s;margin:10px 0 0;padding:0}
+    .info ol li{counter-increment:s;display:flex;gap:10px;align-items:center;margin-top:8px}
+    .info ol li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--pink);border:2px solid var(--ink);display:grid;place-items:center;font:600 14px Fredoka,sans-serif}
+    .stats{display:flex;gap:12px;margin-top:12px}
+    .stats div{flex:1;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px;text-align:center}
+    .stats b{display:block;font-size:26px}
+    .tl{list-style:none;margin:12px 0 0;padding:0}
+    .tl li{display:flex;justify-content:space-between;gap:8px;padding:8px 0 8px 18px;border-top:2px dotted #cdbfa6;position:relative}
+    .tl li::before{content:'';position:absolute;left:0;top:14px;width:10px;height:10px;border-radius:50%;background:var(--olive)}
+    .tl li.remove::before{background:#b3261e}.tl li.redeem::before{background:var(--pink)}
+    .tl small{color:#5b4b3f;white-space:nowrap}
+    .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+    .links a{background:#fff;color:var(--ink);font-weight:800;font-size:14px;text-decoration:none;border:3px solid var(--ink);border-radius:999px;padding:8px 16px;box-shadow:3px 3px 0 var(--ink)}
+    .btn-logout{align-self:center;background:transparent;border:2px solid var(--ink);color:var(--ink);padding:8px 20px;border-radius:999px;font:800 13px Nunito,sans-serif;cursor:pointer}
+    .links a{display:inline-flex;align-items:center;gap:8px}
+    .links svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .note{background:var(--pink);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px;transform:rotate(-1deg)}
+    .note[hidden]{display:none}
+    .note b{display:block;font:600 17px Fredoka,sans-serif;margin-bottom:4px}
+    .btn-danger{background:#fff;color:#b3261e;border:3px solid #b3261e;border-radius:12px;padding:10px 16px;font:800 14px Nunito,sans-serif;cursor:pointer;margin-top:10px}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
   </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@600;800&display=swap">
 </head>
 <body>
 
   <!-- 🚪 综合登录大厅 -->
   <div id="auth-wrapper">
-    <h2>Cat's Coffee</h2>
+    <svg class="mark" viewBox="90 55 460 470" role="img" aria-label="Cat's Coffee logo" stroke-linecap="round" stroke-linejoin="round">
+<g fill="#fff" stroke="#fff" stroke-width="38">
+<path d="M185 325C175 250 190 215 200 190L195 95Q198 82 210 90L265 140Q300 130 335 140L390 90Q402 82 405 95L400 190C415 220 425 260 415 325Z"/>
+<path d="M170 320H430L412 455Q408 480 382 480H218Q192 480 188 455Z"/>
+<path d="M425 350C500 338 500 445 415 432" fill="none" stroke-width="70"/>
+</g>
+<g stroke="#2B201A" stroke-width="10">
+<path d="M425 350C500 338 500 445 415 432" fill="none" stroke-width="42"/>
+<path d="M425 350C500 338 500 445 415 432" fill="none" stroke="#7C8148" stroke-width="22"/>
+<path d="M185 325C175 250 190 215 200 190L195 95Q198 82 210 90L265 140Q300 130 335 140L390 90Q402 82 405 95L400 190C415 220 425 260 415 325Z" fill="#F7F1E3"/>
+<path d="M335 140L390 90Q402 82 405 95L400 190Q410 208 416 240C370 265 320 215 335 140Z" fill="#A9825F" stroke="none"/>
+<path d="M185 325C175 250 190 215 200 190L195 95Q198 82 210 90L265 140Q300 130 335 140L390 90Q402 82 405 95L400 190C415 220 425 260 415 325" fill="none"/>
+<path d="M213 117L243 144L214 168ZM387 117L357 144L386 168Z" fill="#E89B8B" stroke="none"/>
+<circle cx="250" cy="228" r="9" fill="#2B201A"/>
+<path d="M335 232Q352 214 369 232" fill="none"/>
+<ellipse cx="300" cy="260" rx="9" ry="6" fill="#2B201A"/>
+<path d="M300 268Q292 290 274 278M300 268Q308 290 326 278" fill="none" stroke-width="7"/>
+<path d="M205 255L150 245M207 282L155 292M395 255L450 245M393 282L445 292" fill="none" stroke-width="6"/>
+<g fill="#E89B8B" stroke="none"><circle cx="226" cy="272" r="15"/><circle cx="376" cy="272" r="15"/></g>
+<path d="M170 320H430L412 455Q408 480 382 480H218Q192 480 188 455Z" fill="#7C8148"/>
+<g fill="#F7F1E3"><ellipse cx="232" cy="320" rx="32" ry="23"/><ellipse cx="368" cy="320" rx="32" ry="23"/></g>
+<ellipse cx="300" cy="405" rx="26" ry="36" fill="#5B3A26" transform="rotate(30 300 405)"/>
+<path d="M318 374C286 392 316 418 282 436" fill="none" stroke="#F7F1E3" stroke-width="7"/>
+</g>
+<path d="M130 440q-20-24 0-46t0-46" fill="none" stroke="#F7F1E3" stroke-width="10"/>
+
+</svg>
+    <h1>Cat's Coffee</h1>
     <p>Sign in to your digital loyalty card</p>
 
     <!-- Google 登录 -->
@@ -145,30 +150,72 @@
     <div id="auth-error">Error message goes here</div>
   </div>
 
-  <!-- ☕ 会员专属空间 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="6" ry="5"/><circle cx="5.5" cy="10" r="2.4"/><circle cx="10" cy="5.5" r="2.4"/><circle cx="14" cy="5.5" r="2.4"/><circle cx="18.5" cy="10" r="2.4"/></symbol></svg>
   <div id="app-wrapper">
-    <div class="top-panel">
-      <div class="brand-name">Cat's Coffee</div>
-      <div class="welcome-text" id="welcome-name">Loading...</div>
-      <div class="qr-box">
-        <div id="qrcode"></div>
-      </div>
-      <p style="font-size: 12px; margin: 0; color: #bbb;">Show this code to barista</p>
-      <button class="btn-logout" id="btn-logout">Sign Out</button>
-    </div>
+    <div class="card hero">
+      <svg class="mark" viewBox="90 55 460 470" role="img" aria-label="Cat's Coffee logo" stroke-linecap="round" stroke-linejoin="round">
+<g fill="#fff" stroke="#fff" stroke-width="38">
+<path d="M185 325C175 250 190 215 200 190L195 95Q198 82 210 90L265 140Q300 130 335 140L390 90Q402 82 405 95L400 190C415 220 425 260 415 325Z"/>
+<path d="M170 320H430L412 455Q408 480 382 480H218Q192 480 188 455Z"/>
+<path d="M425 350C500 338 500 445 415 432" fill="none" stroke-width="70"/>
+</g>
+<g stroke="#2B201A" stroke-width="10">
+<path d="M425 350C500 338 500 445 415 432" fill="none" stroke-width="42"/>
+<path d="M425 350C500 338 500 445 415 432" fill="none" stroke="#7C8148" stroke-width="22"/>
+<path d="M185 325C175 250 190 215 200 190L195 95Q198 82 210 90L265 140Q300 130 335 140L390 90Q402 82 405 95L400 190C415 220 425 260 415 325Z" fill="#F7F1E3"/>
+<path d="M335 140L390 90Q402 82 405 95L400 190Q410 208 416 240C370 265 320 215 335 140Z" fill="#A9825F" stroke="none"/>
+<path d="M185 325C175 250 190 215 200 190L195 95Q198 82 210 90L265 140Q300 130 335 140L390 90Q402 82 405 95L400 190C415 220 425 260 415 325" fill="none"/>
+<path d="M213 117L243 144L214 168ZM387 117L357 144L386 168Z" fill="#E89B8B" stroke="none"/>
+<circle cx="250" cy="228" r="9" fill="#2B201A"/>
+<path d="M335 232Q352 214 369 232" fill="none"/>
+<ellipse cx="300" cy="260" rx="9" ry="6" fill="#2B201A"/>
+<path d="M300 268Q292 290 274 278M300 268Q308 290 326 278" fill="none" stroke-width="7"/>
+<path d="M205 255L150 245M207 282L155 292M395 255L450 245M393 282L445 292" fill="none" stroke-width="6"/>
+<g fill="#E89B8B" stroke="none"><circle cx="226" cy="272" r="15"/><circle cx="376" cy="272" r="15"/></g>
+<path d="M170 320H430L412 455Q408 480 382 480H218Q192 480 188 455Z" fill="#7C8148"/>
+<g fill="#F7F1E3"><ellipse cx="232" cy="320" rx="32" ry="23"/><ellipse cx="368" cy="320" rx="32" ry="23"/></g>
+<ellipse cx="300" cy="405" rx="26" ry="36" fill="#5B3A26" transform="rotate(30 300 405)"/>
+<path d="M318 374C286 392 316 418 282 436" fill="none" stroke="#F7F1E3" stroke-width="7"/>
+</g>
+<path d="M130 440q-20-24 0-46t0-46" fill="none" stroke="#F7F1E3" stroke-width="10"/>
 
-    <div class="bottom-panel">
+</svg><h1>Cat's Coffee</h1><div class="welcome" id="welcome-name">Loading...</div>
+      <div class="qr-box"><div id="qrcode"></div></div>
+      <p class="hint">Show this code to the barista.</p>
+      <div class="member">Member ID<b id="member-id">...</b></div>
+    </div>
+    <div class="chips">
+      <div class="chip"><span>Stamps to go</span><b id="until">10</b></div>
+      <div class="chip alt"><span>Free coffees</span><b id="available">0</b></div>
+    </div>
+    <div class="ticket" id="ticket" hidden><b id="ticket-title">Free coffee ready!</b><span>Show this card to the barista</span></div>
+    <div class="card stamps">
       <div class="status-text" id="status-title">Loading your card...</div>
       <div class="stamp-grid" id="stamp-grid"></div>
-      <div class="reward-msg" id="reward-msg">Buy 10 coffees, get 1 free!</div>
+      <div class="reward-msg" id="reward-msg"></div>
     </div>
+    <div class="note" id="note" hidden><b>A note from Cat's Coffee</b><span id="note-text"></span></div>
+    <div class="info">
+      <details><summary>My history</summary>
+        <div class="stats"><div><b id="tot-stamps">0</b>stamps earned</div><div><b id="tot-rewards">0</b>coffees redeemed</div></div>
+        <ul class="tl" id="history"></ul></details>
+      <details><summary>How it works</summary>
+        <ol><li>Buy any drink.</li><li>The barista scans your code and adds a stamp.</li><li>Collect 10 stamps and your next drink is free.</li></ol></details>
+      <details><summary>Reward and terms</summary>
+        <p>Every 10 stamps earns one free drink. Stamps are added by staff at the counter and don't expire.</p></details>
+      <details><summary>Settings</summary>
+        <p>Remove your card to delete your stamps and free coffees from Cat's Coffee.</p>
+        <button class="btn-danger" id="btn-remove-card">Remove my card</button></details>
+    </div>
+    <div class="links" id="links"></div>
+    <button class="btn-logout" id="btn-logout">Sign out</button>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getFirestore, doc, onSnapshot, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getFirestore, doc, onSnapshot, setDoc, getDoc, collection, query, where, limit, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
     // 💡 确保所有 Auth 需要的模块都在这里
-    import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCy2L_W38K-7JHtbfLu1oJeHcxkCr9yk2o",
@@ -216,22 +263,20 @@
         new QRCode(document.getElementById("qrcode"), {
           text: user.uid,
           width: 160, height: 160,
-          colorDark : "#4A3525", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.H
+          colorDark : "#2B201A", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.H
         });
 
+        showMemberCode(user.uid);
         const userRef = doc(db, "users", user.uid);
-        const userSnap = await getDoc(userRef);
-        
-        if(userSnap.exists() && userSnap.data().name) {
-           document.getElementById("welcome-name").innerText = "Hi, " + userSnap.data().name + "!";
-        } else {
-           document.getElementById("welcome-name").innerText = "Hi, " + (user.displayName || "Coffee Lover") + "!";
-        }
+        const welcome = document.getElementById("welcome-name");
+        welcome.innerText = "Hi, " + (user.displayName || "Coffee Lover") + "!";
 
+        // Live updates: the name appears as soon as registration is saved
         unsubscribeSnapshot = onSnapshot(userRef, (docSnap) => {
-          if (docSnap.exists()) {
-            renderStamps(docSnap.data().stamp_count || 0);
-          }
+          const data = docSnap.data() || {};
+          welcome.innerText = "Hi, " + (data.name || user.displayName || "Coffee Lover") + "!";
+          renderStamps(data.stamp_count || 0);
+          renderExtras(data);
         });
       } else {
         authWrapper.style.display = 'block';
@@ -307,32 +352,102 @@
     }
 
     // ☕ 印章渲染逻辑
-    function renderStamps(currentScore) {
-      const grid = document.getElementById("stamp-grid");
-      grid.innerHTML = ""; 
-      const displayScore = currentScore % 10; 
-      const isRewardReady = currentScore > 0 && currentScore % 10 === 0;
+    const SHOP = {
+      message: "Thanks for dropping by. We're glad you're here.", // a note shown on every card; "" hides it
+      instagram: "https://www.instagram.com/padoo.my?knvt=eWtqZWZ0b3p0YXh3",
+      whatsapp: "https://wa.me/60173262868?text=Hi%2C%20I%20would%20like%20to%20inquire",
+      maps: "https://maps.app.goo.gl/4DUm4fekp798kPCv8?g_st=ac"
+    };
+    const PAW = '<svg class="paw"><use href="#paw"/></svg>';
+    const MSG = ["Fresh card. Your first stamp is one coffee away.", "Nice start. Keep sipping.", "Over halfway. The cat approves.", "So close. One more and the next one is on us."];
 
-      for (let i = 0; i < 10; i++) {
-        const circle = document.createElement("div");
-        if (i < displayScore || (isRewardReady && i < 10)) {
-          circle.className = "stamp-circle active";
-          circle.innerText = "☕"; 
-        } else {
-          circle.className = "stamp-circle";
-          circle.innerText = ""; 
+    // Member ID: a 6-digit number staff can type when the camera can't scan
+    async function showMemberCode(uid) {
+      const el = document.getElementById("member-id");
+      try {
+        const found = await getDocs(query(collection(db, "codes"), where("uid", "==", uid), limit(1)));
+        let code = found.docs[0]?.id;
+        for (let t = 0; !code && t < 5; t++) {
+          const c = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
+          try { await setDoc(doc(db, "codes", c), { uid }); code = c; } catch (e) { console.error("Member ID create:", e); }
         }
-        grid.appendChild(circle);
+        el.textContent = code ? `${code.slice(0, 3)} ${code.slice(3)}` : "Unavailable";
+      } catch (e) { console.error("Member ID:", e); el.textContent = "Unavailable"; }
+    }
+
+    function renderStamps(total) {
+      const rewards = Math.floor(total / 10);   // free coffees waiting
+      const progress = total % 10;              // stamps on the current card
+      const filled = rewards && !progress ? 10 : progress;
+      const grid = document.getElementById("stamp-grid");
+      grid.replaceChildren();
+      for (let n = 0; n < 10; n++) {
+        const c = document.createElement("div");
+        c.className = n < filled ? "stamp on" : "stamp";
+        c.style.setProperty("--i", n);
+        c.style.setProperty("--r", ((n * 7) % 11 - 5) + "deg");
+        c.innerHTML = n < filled || n < 9 ? PAW : "<small>Free</small>";
+        grid.appendChild(c);
       }
-      if (isRewardReady) {
-        document.getElementById("status-title").innerText = "🎉 Reward Unlocked!";
-        document.getElementById("status-title").style.color = "#D4A373";
-        document.getElementById("reward-msg").innerText = "You have a free coffee waiting!";
-      } else {
-        document.getElementById("status-title").innerText = `You have ${displayScore} stamps`;
-        document.getElementById("status-title").style.color = "#4A3525";
-        document.getElementById("reward-msg").innerText = `${10 - displayScore} more coffees to go!`;
+      document.getElementById("status-title").innerText = rewards ? "Free coffee unlocked!" : `${progress} of 10 stamps`;
+      document.getElementById("reward-msg").innerText = rewards
+        ? `Next card: ${progress} of 10`
+        : MSG[progress === 0 ? 0 : progress < 5 ? 1 : progress < 9 ? 2 : 3];
+      document.getElementById("until").textContent = rewards && !progress ? 0 : 10 - progress;
+      document.getElementById("available").textContent = rewards;
+      document.getElementById("ticket").hidden = !rewards;
+      document.getElementById("ticket-title").textContent = rewards > 1 ? `${rewards} free coffees ready!` : "Free coffee ready!";
+    }
+
+    function renderExtras(data) {
+      const count = data.stamp_count || 0;
+      document.getElementById("tot-stamps").textContent = data.total_stamps ?? count;
+      document.getElementById("tot-rewards").textContent = data.total_rewards || 0;
+      const labels = { add: "Stamps added", remove: "Stamps removed", redeem: "Free coffee redeemed" };
+      const items = [...(data.history || [])].reverse().map((h) => {
+        const li = document.createElement("li");
+        li.className = h.type;
+        const what = document.createElement("span");
+        what.textContent = `${labels[h.type] || "Update"} (${h.change > 0 ? "+" : ""}${h.change})`;
+        const when = document.createElement("small");
+        when.textContent = new Date(h.at).toLocaleString("en-MY", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+        li.append(what, when);
+        return li;
+      });
+      document.getElementById("history").replaceChildren(...items);
+    }
+
+    const ICONS = {
+      instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>',
+      whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 9.5c.5 2.5 2.500 4.500 5 5l1.500-1.500-2-1-1 .8c-.8-.4-1.400-1-1.800-1.800l.8-1-1-2Z"/></svg>',
+      maps: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'
+    };
+    if (SHOP.message) {
+      document.getElementById("note-text").textContent = SHOP.message;
+      document.getElementById("note").hidden = false;
+    }
+    document.getElementById("btn-remove-card").onclick = async () => {
+      if (!confirm("Remove your card? Your stamps and free coffees will be deleted and can't be restored.")) return;
+      const user = auth.currentUser;
+      try {
+        const mine = await getDocs(query(collection(db, "codes"), where("uid", "==", user.uid)));
+        for (const c of mine.docs) await deleteDoc(c.ref);
+        await deleteDoc(doc(db, "users", user.uid));
+        await deleteUser(user);
+      } catch (e) {
+        console.error(e);
+        if (e.code === "auth/requires-recent-login") {
+          alert("For your safety, please sign in again, then tap Remove my card once more.");
+          await signOut(auth);
+        } else alert("Could not remove your card. Please try again.");
       }
+    };
+
+    for (const [key, label] of [["instagram", "Instagram"], ["whatsapp", "WhatsApp"], ["maps", "Find us"]]) {
+      if (!SHOP[key]) continue;
+      const a = document.createElement("a");
+      a.href = SHOP[key]; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = ICONS[key]; a.append(label);
+      document.getElementById("links").appendChild(a);
     }
   </script>
 </body>
