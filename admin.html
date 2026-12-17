@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Chan's Coffee - Barista Terminal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cat's Coffee - Barista Terminal</title>
   <script src="https://unpkg.com/html5-qrcode"></script>
   <style>
     :root {
-      --bg-color: #F5F0EB; 
-      --primary-color: #4A3525; 
-      --accent-color: #D4A373; 
+      --bg-color: #BFC1A9; 
+      --primary-color: #2B201A; 
+      --accent-color: #7C8148; 
       --card-bg: #FFFFFF;
     }
     
@@ -63,6 +64,7 @@
     .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.15); }
     .btn:active { transform: translateY(0); }
     
+    .btn:disabled { opacity: 0.5; }
     .btn-login { background-color: var(--primary-color); }
     .btn-add { background-color: var(--primary-color); }
     .btn-redeem { background-color: var(--accent-color); display: none; }
@@ -70,11 +72,52 @@
     .btn-logout { background-color: #ddd; color: #555; padding: 10px; font-size: 14px; margin-top: 20px; }
     
     #status { margin-top: 25px; font-size: 16px; font-weight: bold; color: var(--accent-color); }
+    .stepper { display:flex; justify-content:center; align-items:center; gap:28px; margin:12px 0; }
+    .stepper button { width:56px; height:56px; border-radius:50%; border:2px solid #4A3525; background:#fff; color:#4A3525; font-size:28px; cursor:pointer; }
+    #qty { font-size:34px; font-weight:bold; min-width:48px; }
+    .btn-remove { background:#fff; color:#a33; border:2px solid #a33; }
+    body{font-family:Nunito,'Segoe UI',sans-serif}
+    h1{font-family:Fredoka,sans-serif;margin:0 0 6px}
+    p,#status{color:#3d3027}
+    .card{border:3px solid var(--primary-color);box-shadow:5px 5px 0 var(--primary-color)}
+    .mark{display:block;width:84px;margin:0 auto 6px;transform:rotate(-4deg)}
+    .btn-find{background:var(--primary-color)}
+    #reward-badge{display:inline-block;padding:6px 14px;border-radius:999px;border:2px solid var(--primary-color);font-weight:800;margin-bottom:10px;background:#E6D08A;color:var(--primary-color)}
+    #reward-badge.ready{background:var(--accent-color);color:#fff}
+    #customer-stats{white-space:pre-line;font-size:14px;color:#3d3027;margin:6px 0 12px}
   </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@600;800&display=swap">
 </head>
 <body>
   
-  <h1>Chan's Coffee</h1>
+  <svg class="mark" viewBox="90 55 460 470" role="img" aria-label="Cat's Coffee logo" stroke-linecap="round" stroke-linejoin="round">
+<g fill="#fff" stroke="#fff" stroke-width="38">
+<path d="M185 325C175 250 190 215 200 190L195 95Q198 82 210 90L265 140Q300 130 335 140L390 90Q402 82 405 95L400 190C415 220 425 260 415 325Z"/>
+<path d="M170 320H430L412 455Q408 480 382 480H218Q192 480 188 455Z"/>
+<path d="M425 350C500 338 500 445 415 432" fill="none" stroke-width="70"/>
+</g>
+<g stroke="#2B201A" stroke-width="10">
+<path d="M425 350C500 338 500 445 415 432" fill="none" stroke-width="42"/>
+<path d="M425 350C500 338 500 445 415 432" fill="none" stroke="#7C8148" stroke-width="22"/>
+<path d="M185 325C175 250 190 215 200 190L195 95Q198 82 210 90L265 140Q300 130 335 140L390 90Q402 82 405 95L400 190C415 220 425 260 415 325Z" fill="#F7F1E3"/>
+<path d="M335 140L390 90Q402 82 405 95L400 190Q410 208 416 240C370 265 320 215 335 140Z" fill="#A9825F" stroke="none"/>
+<path d="M185 325C175 250 190 215 200 190L195 95Q198 82 210 90L265 140Q300 130 335 140L390 90Q402 82 405 95L400 190C415 220 425 260 415 325" fill="none"/>
+<path d="M213 117L243 144L214 168ZM387 117L357 144L386 168Z" fill="#E89B8B" stroke="none"/>
+<circle cx="250" cy="228" r="9" fill="#2B201A"/>
+<path d="M335 232Q352 214 369 232" fill="none"/>
+<ellipse cx="300" cy="260" rx="9" ry="6" fill="#2B201A"/>
+<path d="M300 268Q292 290 274 278M300 268Q308 290 326 278" fill="none" stroke-width="7"/>
+<path d="M205 255L150 245M207 282L155 292M395 255L450 245M393 282L445 292" fill="none" stroke-width="6"/>
+<g fill="#E89B8B" stroke="none"><circle cx="226" cy="272" r="15"/><circle cx="376" cy="272" r="15"/></g>
+<path d="M170 320H430L412 455Q408 480 382 480H218Q192 480 188 455Z" fill="#7C8148"/>
+<g fill="#F7F1E3"><ellipse cx="232" cy="320" rx="32" ry="23"/><ellipse cx="368" cy="320" rx="32" ry="23"/></g>
+<ellipse cx="300" cy="405" rx="26" ry="36" fill="#5B3A26" transform="rotate(30 300 405)"/>
+<path d="M318 374C286 392 316 418 282 436" fill="none" stroke="#F7F1E3" stroke-width="7"/>
+</g>
+<path d="M130 440q-20-24 0-46t0-46" fill="none" stroke="#F7F1E3" stroke-width="10"/>
+
+</svg>
+  <h1>Cat's Coffee</h1>
   
   <div id="login-section" class="card">
     <p>Staff Login Required</p>
@@ -88,6 +131,9 @@
     <div id="scanner-section" class="card">
       <p style="margin-bottom: 10px; color: #888;">Point camera at customer's QR code</p>
       <div id="reader"></div>
+      <p style="margin:16px 0 4px">Can't scan? Type the member ID</p>
+      <input class="input-field" id="member-code" inputmode="numeric" placeholder="123 456" maxlength="7" style="width:100%;text-align:center;letter-spacing:.1em">
+      <button class="btn btn-find" id="btn-find">Find member</button>
       <button class="btn btn-logout" id="btn-logout">Logout System</button>
     </div>
 
@@ -95,9 +141,17 @@
       <h2 id="customer-id-display" style="font-size: 14px; color: #888; font-weight: normal; line-height: 1.5; margin: 0;">
         User: ---
       </h2>
-      <div id="current-stamps-display">0 ☕</div>
-      <button class="btn btn-add" id="btn-add">+1 Coffee Stamp</button>
+      <div id="current-stamps-display">0 / 10</div>
+      <div id="reward-badge">No free coffee yet</div>
+      <div id="customer-stats"></div>
+      <div class="stepper">
+        <button id="btn-minus" aria-label="Fewer stamps">−</button>
+        <span id="qty">1</span>
+        <button id="btn-plus" aria-label="More stamps">+</button>
+      </div>
+      <button class="btn btn-add" id="btn-add">Add 1 stamp</button>
       <button class="btn btn-redeem" id="btn-redeem">Redeem Free Coffee (-10)</button>
+      <button class="btn btn-remove" id="btn-remove">Remove 1 stamp (mistake)</button>
       <button class="btn btn-cancel" id="btn-cancel">Cancel</button>
     </div>
     
@@ -106,7 +160,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getFirestore, doc, getDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
     const firebaseConfig = {
@@ -130,17 +184,33 @@
     let isScanning = true;
     let html5QrCode = null; // 🚀 改用更纯净的底层实例
 
-    onAuthStateChanged(auth, (user) => {
+    function showLoginError(msg) {
+      loginError.innerText = msg;
+      loginError.style.display = 'block';
+    }
+
+    // Only accounts listed in the "staff" collection may use this page
+    onAuthStateChanged(auth, async (user) => {
       if (user) {
+        let allowed = false;
+        let reason = "This account is not a staff account.";
+        try {
+          allowed = (await getDoc(doc(db, "staff", user.uid))).exists();
+        } catch (error) {
+          reason = "Could not check staff access. Please try again.";
+        }
+        if (!allowed) {
+          showLoginError(reason);
+          await signOut(auth);
+          return;
+        }
+        loginError.style.display = 'none';
         loginSection.style.display = 'none';
         appSection.style.display = 'block';
-        if (!html5QrCode) {
-          initScanner(); 
-        }
+        if (!html5QrCode) initScanner();
       } else {
         loginSection.style.display = 'block';
         appSection.style.display = 'none';
-        // 如果登出，顺便关掉摄像头省电
         if (html5QrCode && html5QrCode.isScanning) {
           html5QrCode.stop();
           html5QrCode = null;
@@ -151,11 +221,11 @@
     document.getElementById('btn-login').onclick = async () => {
       const email = document.getElementById('email').value;
       const password = document.getElementById('password').value;
+      loginError.style.display = 'none';
       try {
         await signInWithEmailAndPassword(auth, email, password);
-        loginError.style.display = 'none';
       } catch (error) {
-        loginError.style.display = 'block';
+        showLoginError("Invalid email or password!");
       }
     };
 
@@ -204,13 +274,26 @@
           controlPanel.style.display = "block";
           statusDiv.innerText = "Awaiting action";
           
-          customerIdDisplay.innerHTML = `
-            <span style="font-size: 24px; font-weight: bold; color: #4A3525;">${customerName}</span><br>
-            <span style="font-size: 11px; color: #aaa;">ID: ${currentUserId}</span>
-          `;
+          // textContent shows the name as plain text, never as code
+          const nameEl = document.createElement("span");
+          nameEl.style.cssText = "font-size:24px;font-weight:bold;color:#4A3525";
+          nameEl.textContent = customerName;
+          const idEl = document.createElement("span");
+          idEl.style.cssText = "font-size:11px;color:#aaa";
+          idEl.textContent = `ID: ${currentUserId}`;
+          customerIdDisplay.replaceChildren(nameEl, document.createElement("br"), idEl);
           
-          currentStampsDisplay.innerText = `${stamps} ☕`;
-          btnRedeem.style.display = (stamps >= 10) ? "block" : "none";
+          const rewards = Math.floor(stamps / 10), progress = stamps % 10;
+          currentStampsDisplay.innerText = `${rewards && !progress ? 10 : progress} / 10`;
+          const badge = document.getElementById('reward-badge');
+          badge.textContent = rewards ? `${rewards} free coffee${rewards > 1 ? "s" : ""} ready` : "No free coffee yet";
+          badge.className = rewards ? "ready" : "";
+          const last = (userData.history || []).at(-1);
+          const lastText = last ? new Date(last.at).toLocaleString("en-MY", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "none yet";
+          document.getElementById('customer-stats').textContent =
+            `Total earned: ${userData.total_stamps ?? stamps} stamps\nCoffees redeemed: ${userData.total_rewards || 0}\nLast stamp: ${lastText}`;
+          btnRedeem.textContent = "Redeem 1 free coffee (uses 10 stamps)";
+          btnRedeem.style.display = rewards ? "block" : "none";
         } else {
           statusDiv.innerText = "User not registered!";
           setTimeout(resetScanner, 2000);
@@ -221,30 +304,80 @@
       }
     }
 
-    btnAdd.onclick = async () => await processTransaction(1, "Added 1 Coffee Stamp!");
-    
-    btnRedeem.onclick = async () => {
-      if(confirm("Redeem 10 stamps for a free coffee?")) {
-        await processTransaction(-10, "Reward Redeemed! Enjoy the coffee.");
-      }
+    let qty = 1;
+    const btnMinus = document.getElementById('btn-minus');
+    const btnPlus = document.getElementById('btn-plus');
+    const btnRemove = document.getElementById('btn-remove');
+    const plural = () => `${qty} stamp${qty > 1 ? "s" : ""}`;
+    function setQty(value) {
+      qty = Math.min(10, Math.max(1, value));
+      document.getElementById('qty').textContent = qty;
+      btnAdd.textContent = `Add ${plural()}`;
+      btnRemove.textContent = `Remove ${plural()} (mistake)`;
+    }
+    btnMinus.onclick = () => setQty(qty - 1);
+    btnPlus.onclick = () => setQty(qty + 1);
+    btnAdd.onclick = () => processTransaction(qty, "add", `Added ${plural()}!`);
+    btnRemove.onclick = () => {
+      if (confirm(`Remove ${plural()}?`)) processTransaction(-qty, "remove", `Removed ${plural()}.`);
+    };
+    btnRedeem.onclick = () => {
+      if (confirm("Redeem 10 stamps for a free coffee?")) processTransaction(-10, "redeem", "Reward Redeemed! Enjoy the coffee.");
     };
 
     btnCancel.onclick = () => resetScanner();
 
-    async function processTransaction(amount, successMessage) {
+    let busy = false; // blocks double taps while saving
+
+    function setBusy(value) {
+      busy = value;
+      for (const b of [btnAdd, btnRedeem, btnCancel, btnMinus, btnPlus, btnRemove]) b.disabled = value;
+    }
+
+    async function processTransaction(change, type, successMessage) {
+      if (busy) return;
+      setBusy(true);
       statusDiv.innerText = "Processing transaction...";
       try {
         const userRef = doc(db, "users", currentUserId);
-        await updateDoc(userRef, { stamp_count: increment(amount) });
+        // A transaction reads the latest count first, so two devices can't clash
+        await runTransaction(db, async (tx) => {
+          const data = (await tx.get(userRef)).data();
+          const stamps = (data.stamp_count || 0) + change;
+          if (stamps < 0) throw new Error("Not enough stamps.");
+          const earned = data.total_stamps ?? data.stamp_count ?? 0;
+          tx.update(userRef, {
+            stamp_count: stamps,
+            total_stamps: type === "redeem" ? earned : Math.max(0, earned + change),
+            total_rewards: (data.total_rewards || 0) + (type === "redeem" ? 1 : 0),
+            history: [...(data.history || []), { at: Date.now(), change, type, by: auth.currentUser.uid }].slice(-20)
+          });
+        });
         alert(successMessage);
-        resetScanner(); 
       } catch (error) {
-        alert("Transaction failed!");
-        resetScanner();
+        alert("Transaction failed: " + error.message);
       }
+      resetScanner();
+      setBusy(false);
     }
 
+    async function lookupCode() {
+      if (!isScanning) return;
+      const code = document.getElementById('member-code').value.replace(/\D/g, '');
+      if (code.length !== 6) { statusDiv.innerText = "Enter the 6-digit member ID"; return; }
+      statusDiv.innerText = "Looking up member...";
+      try {
+        const snap = await getDoc(doc(db, "codes", code));
+        if (!snap.exists()) { statusDiv.innerText = "Member ID not found"; return; }
+        document.getElementById('member-code').value = "";
+        await onScanSuccess(snap.data().uid);
+      } catch (error) { statusDiv.innerText = "Network Error"; }
+    }
+    document.getElementById('btn-find').onclick = lookupCode;
+    document.getElementById('member-code').onkeydown = (e) => { if (e.key === 'Enter') lookupCode(); };
+
     function resetScanner() {
+      setQty(1);
       currentUserId = null;
       isScanning = true;
       scannerSection.style.display = "block";
