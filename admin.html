@@ -85,6 +85,26 @@
     #reward-badge{display:inline-block;padding:6px 14px;border-radius:999px;border:2px solid var(--primary-color);font-weight:800;margin-bottom:10px;background:#E6D08A;color:var(--primary-color)}
     #reward-badge.ready{background:var(--accent-color);color:#fff}
     #customer-stats{white-space:pre-line;font-size:14px;color:#3d3027;margin:6px 0 12px}
+    *{box-sizing:border-box}
+    body{padding:64px 0 40px}
+    .card{width:calc(100% - 32px);padding:22px 18px}
+    .input-field{width:100%}
+    #status{position:fixed;top:10px;left:50%;transform:translateX(-50%);max-width:92%;margin:0;padding:8px 16px;border-radius:999px;background:var(--primary-color);color:#fff!important;font-size:14px;z-index:10}
+    .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+    .tile{border:3px solid var(--primary-color);border-radius:16px;padding:10px;background:#F7F1E3}
+    .tile.ready{background:var(--accent-color);color:#fff}
+    .tile span{display:block;font-size:13px;font-weight:800}
+    .tile b{display:block;font-family:Fredoka,sans-serif;font-size:36px;line-height:1.15}
+    #current-stamps-display{font-size:36px;margin:0;color:inherit}
+    .btn-redeem{font-size:19px}
+    .add-box{border-top:2px dashed #cdbfa6;margin-top:14px;padding-top:12px}
+    .label{margin:0;font-weight:800}
+    .more{text-align:left;border-top:2px dashed #cdbfa6;margin-top:12px;padding-top:10px;font-size:14px}
+    .more summary{font-weight:800;cursor:pointer}
+    .more p{margin:8px 0 0}
+    #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--primary-color);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;max-width:90%;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:10}
+    #toast.err{background:#b3261e}
+    #toast[hidden]{display:none}
   </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@600;800&display=swap">
 </head>
@@ -138,23 +158,28 @@
     </div>
 
     <div id="control-panel" class="card">
-      <h2 id="customer-id-display" style="font-size: 14px; color: #888; font-weight: normal; line-height: 1.5; margin: 0;">
-        User: ---
-      </h2>
-      <div id="current-stamps-display">0 / 10</div>
-      <div id="reward-badge">No free coffee yet</div>
-      <div id="customer-stats"></div>
-      <div class="stepper">
-        <button id="btn-minus" aria-label="Fewer stamps">−</button>
-        <span id="qty">1</span>
-        <button id="btn-plus" aria-label="More stamps">+</button>
+      <h2 id="customer-id-display" style="font-size: 14px; color: #888; font-weight: normal; line-height: 1.5; margin: 0;">User: ---</h2>
+      <div class="tiles">
+        <div class="tile"><span>Stamps on card</span><b id="current-stamps-display">0 / 10</b></div>
+        <div class="tile" id="reward-tile"><span>Free coffees ready</span><b id="reward-count">0</b></div>
       </div>
-      <button class="btn btn-add" id="btn-add">Add 1 stamp</button>
-      <button class="btn btn-redeem" id="btn-redeem">Redeem Free Coffee (-10)</button>
-      <button class="btn btn-remove" id="btn-remove">Remove 1 stamp (mistake)</button>
-      <button class="btn btn-cancel" id="btn-cancel">Cancel</button>
+      <button class="btn btn-redeem" id="btn-redeem">Redeem 1 free coffee</button>
+      <div class="add-box">
+        <p class="label">Stamps to add</p>
+        <div class="stepper">
+          <button id="btn-minus" aria-label="Fewer stamps">−</button>
+          <span id="qty">1</span>
+          <button id="btn-plus" aria-label="More stamps">+</button>
+        </div>
+        <button class="btn btn-add" id="btn-add">Add 1 stamp</button>
+      </div>
+      <details class="more"><summary>This customer's history</summary><div id="customer-stats"></div></details>
+      <details class="more"><summary>Fix a mistake</summary>
+        <p>Added too many stamps? Remove them here.</p>
+        <button class="btn btn-remove" id="btn-remove">Remove 1 stamp</button></details>
+      <button class="btn btn-cancel" id="btn-cancel">Done, scan next customer</button>
     </div>
-    
+    <div id="toast" hidden></div>
     <div id="status">Ready to scan...</div>
   </div>
 
@@ -181,6 +206,7 @@
     const loginError = document.getElementById('login-error');
     
     let currentUserId = null;
+    let currentName = "";
     let isScanning = true;
     let html5QrCode = null; // 🚀 改用更纯净的底层实例
 
@@ -268,7 +294,8 @@
         if (userSnap.exists()) {
           const userData = userSnap.data();
           const stamps = userData.stamp_count || 0;
-          const customerName = userData.name || "Coffee Lover"; 
+          const customerName = userData.name || "Coffee Lover";
+          currentName = customerName; 
           
           scannerSection.style.display = "none";
           controlPanel.style.display = "block";
@@ -285,13 +312,13 @@
           
           const rewards = Math.floor(stamps / 10), progress = stamps % 10;
           currentStampsDisplay.innerText = `${rewards && !progress ? 10 : progress} / 10`;
-          const badge = document.getElementById('reward-badge');
-          badge.textContent = rewards ? `${rewards} free coffee${rewards > 1 ? "s" : ""} ready` : "No free coffee yet";
-          badge.className = rewards ? "ready" : "";
+          document.getElementById('reward-count').textContent = rewards;
+          document.getElementById('reward-tile').className = rewards ? "tile ready" : "tile";
           const last = (userData.history || []).at(-1);
           const lastText = last ? new Date(last.at).toLocaleString("en-MY", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "none yet";
           document.getElementById('customer-stats').textContent =
-            `Total earned: ${userData.total_stamps ?? stamps} stamps\nCoffees redeemed: ${userData.total_rewards || 0}\nLast stamp: ${lastText}`;
+            `Stamps ever given: ${userData.total_stamps ?? stamps}\nFree coffees redeemed so far: ${userData.total_rewards || 0}\nLast stamp: ${lastText}`;
+          document.querySelectorAll('#control-panel details').forEach((d) => d.open = false);
           btnRedeem.textContent = "Redeem 1 free coffee (uses 10 stamps)";
           btnRedeem.style.display = rewards ? "block" : "none";
         } else {
@@ -327,6 +354,12 @@
 
     btnCancel.onclick = () => resetScanner();
 
+    function toast(msg, isError) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.className = isError ? 'err' : ''; t.hidden = false;
+      clearTimeout(toast.timer); toast.timer = setTimeout(() => { t.hidden = true; }, 3000);
+    }
+
     let busy = false; // blocks double taps while saving
 
     function setBusy(value) {
@@ -353,11 +386,13 @@
             history: [...(data.history || []), { at: Date.now(), change, type, by: auth.currentUser.uid }].slice(-20)
           });
         });
-        alert(successMessage);
+        toast(`${successMessage} (${currentName})`);
       } catch (error) {
-        alert("Transaction failed: " + error.message);
+        toast("Failed: " + error.message, true);
       }
       resetScanner();
+      isScanning = false; // short pause so the same QR is not scanned twice
+      setTimeout(() => { isScanning = true; }, 2500);
       setBusy(false);
     }
 
@@ -392,7 +427,7 @@
       // 直接强制启动后置摄像头 (facingMode: "environment")
       html5QrCode.start(
         { facingMode: "environment" }, 
-        { fps: 15, qrbox: { width: 250, height: 250 } },
+        { fps: 15, qrbox: { width: 220, height: 220 }, aspectRatio: 1 },
         onScanSuccess,
         (errorMessage) => { 
           // 忽略每一帧没扫到二维码时的默认报错信息
