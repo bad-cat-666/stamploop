@@ -80,6 +80,14 @@
     @media (prefers-reduced-motion:reduce){*{animation:none!important}}
   </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@600;800&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#BFC1A9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cat's Coffee">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 
@@ -207,6 +215,8 @@
         <p>Remove your card to delete your stamps and free coffees from Cat's Coffee.</p>
         <button class="btn-danger" id="btn-remove-card">Remove my card</button></details>
     </div>
+    <button class="btn-logout" id="btn-install" hidden>Add to Home Screen</button>
+    <p class="hint" id="ios-hint" hidden style="text-align:center">To add this card to your home screen: tap Share, then Add to Home Screen.</p>
     <div class="links" id="links"></div>
     <button class="btn-logout" id="btn-logout">Sign out</button>
   </div>
@@ -215,7 +225,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getFirestore, doc, onSnapshot, setDoc, getDoc, collection, query, where, limit, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
     // 💡 确保所有 Auth 需要的模块都在这里
-    import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, deleteUser, signInWithCredential } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCy2L_W38K-7JHtbfLu1oJeHcxkCr9yk2o",
@@ -289,25 +299,38 @@
     });
 
     // 🇬 谷歌一键登录逻辑
+    async function ensureUserDoc(user) {
+      const userRef = doc(db, "users", user.uid);
+      if (!(await getDoc(userRef)).exists()) {
+        await setDoc(userRef, { name: user.displayName || "Coffee Lover", email: user.email, stamp_count: 0 });
+      }
+    }
+
     document.getElementById('btn-google').onclick = async () => {
       try {
         authError.style.display = 'none';
-        const result = await signInWithPopup(auth, provider);
-        const user = result.user;
-        const userRef = doc(db, "users", user.uid);
-        const userSnap = await getDoc(userRef);
-        
-        if (!userSnap.exists()) {
-          await setDoc(userRef, {
-            name: user.displayName || "Coffee Lover",
-            email: user.email,
-            stamp_count: 0
-          });
-        }
-      } catch (error) {
-        showError(error.message);
-      }
+        await ensureUserDoc((await signInWithPopup(auth, provider)).user);
+      } catch (error) { showError(error.message); }
     };
+
+    // One Tap: Google offers "Continue as <name>" with no typing
+    const GOOGLE_CLIENT_ID = "478328647867-msdfgndvdrig1tqj97a1j05hr5fv200g.apps.googleusercontent.com"; // paste your Web client ID here
+    window.onGoogleLibraryLoad = async () => {
+      if (!GOOGLE_CLIENT_ID) return;
+      await auth.authStateReady();
+      if (auth.currentUser) return;
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: async (resp) => {
+          try {
+            const result = await signInWithCredential(auth, GoogleAuthProvider.credential(resp.credential));
+            await ensureUserDoc(result.user);
+          } catch (error) { showError(error.message); }
+        }
+      });
+      google.accounts.id.prompt();
+    };
+    if (window.google?.accounts?.id) window.onGoogleLibraryLoad();
 
     // 📧 邮箱注册逻辑
     document.getElementById('btn-register').onclick = async () => {
@@ -450,5 +473,12 @@
       document.getElementById("links").appendChild(a);
     }
   </script>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  let installEvt;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; document.getElementById('btn-install').hidden = false; });
+  document.getElementById('btn-install').onclick = async () => { installEvt.prompt(); await installEvt.userChoice; document.getElementById('btn-install').hidden = true; };
+  if (/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone) document.getElementById('ios-hint').hidden = false;
+</script>
 </body>
 </html>
