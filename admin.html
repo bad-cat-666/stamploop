@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cat's Coffee - Barista Terminal</title>
-  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="./js/html5-qrcode.min.js"></script>
   <style>
     :root {
       --bg-color: #BFC1A9; 
@@ -107,6 +107,13 @@
     #toast[hidden]{display:none}
   </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@600;800&display=swap">
+<link rel="manifest" href="manifest-staff.webmanifest">
+<meta name="theme-color" content="#BFC1A9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cat's Staff">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 </head>
 <body>
   
@@ -438,5 +445,6 @@
       });
     }
   </script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
