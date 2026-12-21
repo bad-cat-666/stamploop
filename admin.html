@@ -162,6 +162,8 @@
       <input class="input-field" id="member-code" inputmode="numeric" placeholder="123 456" maxlength="7" style="width:100%;text-align:center;letter-spacing:.1em">
       <button class="btn btn-find" id="btn-find">Find member</button>
       <button class="btn btn-logout" id="btn-logout">Logout System</button>
+      <button class="btn btn-logout" id="btn-install" hidden>Install the app</button>
+
     </div>
 
     <div id="control-panel" class="card">
@@ -445,6 +447,23 @@
       });
     }
   </script>
-<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  let installEvt;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    installEvt = e;
+    document.getElementById('btn-install').hidden = false;
+  });
+  document.getElementById('btn-install').onclick = async () => {
+    if (!installEvt) return;
+    const promptEvt = installEvt;
+    installEvt = null;
+    promptEvt.prompt();
+    await promptEvt.userChoice;
+    document.getElementById('btn-install').hidden = true;
+  };
+</script>
+
 </body>
 </html>
