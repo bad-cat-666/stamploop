@@ -215,7 +215,7 @@
         <p>Remove your card to delete your stamps and free coffees from Cat's Coffee.</p>
         <button class="btn-danger" id="btn-remove-card">Remove my card</button></details>
     </div>
-    <button class="btn-logout" id="btn-install" hidden>Add to Home Screen</button>
+    <button class="btn-logout" id="btn-install" hidden>Install the app</button>
     <p class="hint" id="ios-hint" hidden style="text-align:center">To add this card to your home screen: tap Share, then Add to Home Screen.</p>
     <div class="links" id="links"></div>
     <button class="btn-logout" id="btn-logout">Sign out</button>
@@ -477,7 +477,14 @@
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
   let installEvt;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; document.getElementById('btn-install').hidden = false; });
-  document.getElementById('btn-install').onclick = async () => { installEvt.prompt(); await installEvt.userChoice; document.getElementById('btn-install').hidden = true; };
+  document.getElementById('btn-install').onclick = async () => {
+  if (!installEvt) return;
+  const promptEvt = installEvt;
+  installEvt = null;
+  promptEvt.prompt();
+  await promptEvt.userChoice;
+  document.getElementById('btn-install').hidden = true;
+};
   if (/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone) document.getElementById('ios-hint').hidden = false;
 </script>
 </body>
