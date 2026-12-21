@@ -151,6 +151,7 @@
       <input type="date" id="reg-dob" class="input-field" title="Birthday">
       <input type="email" id="reg-email" class="input-field" placeholder="Email Address">
       <input type="password" id="reg-password" class="input-field" placeholder="Create Password">
+      <p class="hint">We use your details only to run your stamp card. You can delete everything under Settings, Remove my card.</p>
       <button class="btn" id="btn-register">Join Rewards</button>
       <div class="switch-link" id="go-to-login">Already have an account? Sign in</div>
     </div>
@@ -452,6 +453,13 @@
     document.getElementById("btn-remove-card").onclick = async () => {
       if (!confirm("Remove your card? Your stamps and free coffees will be deleted and can't be restored.")) return;
       const user = auth.currentUser;
+      // Firebase only lets recent sign-ins delete an account, so check before deleting anything
+      const signedInAt = Date.parse(user.metadata?.lastSignInTime || "");
+      if (signedInAt && Date.now() - signedInAt > 4 * 60 * 1000) {
+        alert("For your safety, please sign in again, then tap Remove my card once more. Nothing has been deleted yet.");
+        await signOut(auth);
+        return;
+      }
       try {
         const mine = await getDocs(query(collection(db, "codes"), where("uid", "==", user.uid)));
         for (const c of mine.docs) await deleteDoc(c.ref);
