@@ -191,7 +191,7 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="6" ry="5"/><circle cx="5.5" cy="10" r="2.4"/><circle cx="10" cy="5.5" r="2.4"/><circle cx="14" cy="5.5" r="2.4"/><circle cx="18.5" cy="10" r="2.4"/></symbol></svg>
   <div id="app-wrapper">
     <div class="verify" id="verify-banner" hidden>
-      <div>Verify your email so you can reset your password. We sent a link to <b id="verify-email"></b>. Your stamps are safe either way.</div>
+      <div>Verify your email so you can reset your password. We sent a link to <b id="verify-email"></b>. Look for "Verify your email" from <b>noreply@stamploop-6c637.firebaseapp.com</b>. Not there? Check your Junk or Spam folder. Your stamps are safe either way.</div>
       <div class="verify-actions">
         <button class="mini" id="btn-resend">Resend email</button>
         <button class="mini" id="btn-verified">I have verified</button>
@@ -518,7 +518,7 @@
       resendBtn.disabled = true;
       try {
         await sendEmailVerification(u);
-        verifyMsg.textContent = "Sent. Check your inbox and your spam folder.";
+        verifyMsg.textContent = "Sent. Check your inbox and your Junk or Spam folder.";
       } catch (e) {
         verifyMsg.textContent = e.code === 'auth/too-many-requests'
           ? "Too many tries. Please wait a few minutes." : "Could not send it. Please try again later.";
@@ -583,10 +583,10 @@
       setTimeout(() => { forgotBtn.disabled = false; }, 30000);
       try {
         await sendPasswordResetEmail(auth, email);
-        note.textContent = "If that email has an account, we have sent a link. Check your spam folder too.";
+        note.textContent = "If that email has an account, we have sent a link. Check your Junk or Spam folder too.";
       } catch (e) {
         if (e.code === 'auth/user-not-found') {
-          note.textContent = "If that email has an account, we have sent a link. Check your spam folder too.";
+          note.textContent = "If that email has an account, we have sent a link. Check your Junk or Spam folder too.";
         } else if (e.code === 'auth/invalid-email') {
           showError("That email address does not look right.");
         } else if (e.code === 'auth/too-many-requests') {
