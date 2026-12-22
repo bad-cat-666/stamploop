@@ -27,7 +27,6 @@
     .input-field{width:100%;padding:12px;margin:6px 0;border:2px solid var(--ink);border-radius:12px;font:600 16px Nunito,sans-serif;background:#fff;outline:none}
     .input-field:focus,.btn:focus-visible,.btn-google:focus-visible{box-shadow:0 0 0 3px var(--pink)}
     .input-field.bad{border-color:#b3261e}
-    .field-label{display:block;text-align:left;margin:10px 4px 0;font-size:13px;font-weight:800;color:#5b4b3f}
     #forgot-form{display:none}
     .verify{background:#E6D08A;border:3px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);padding:12px 14px;font-size:13px;font-weight:700;line-height:1.4}
     .verify b{overflow-wrap:anywhere}
@@ -170,8 +169,7 @@
     <div id="register-form">
       <input type="text" id="reg-name" class="input-field" placeholder="Full Name">
       <input type="tel" id="reg-phone" class="input-field" placeholder="Mobile, e.g. 012-345 6789" inputmode="numeric" autocomplete="tel-national">
-      <label class="field-label" for="reg-dob">Birthday (optional)</label>
-      <input type="date" id="reg-dob" class="input-field" style="margin-top:2px">
+      <input type="text" id="reg-dob" class="input-field" placeholder="Birthday (DD-MM-YYYY)" inputmode="numeric" autocomplete="off">
       <input type="email" id="reg-email" class="input-field" placeholder="Email Address">
       <input type="password" id="reg-password" class="input-field" placeholder="Create Password">
       <p class="hint">We use your details only to run your stamp card. You can delete everything under Settings, Remove my card.</p>
@@ -406,13 +404,38 @@
       phoneEl.classList.remove('bad');
     });
 
+    // 🎂 Birthday: typed as DD-MM-YYYY (dashes added for you), saved as YYYY-MM-DD for future birthday rewards
+    const dobEl = document.getElementById('reg-dob');
+    function formatDob(raw) {
+      const d = String(raw).replace(/\D/g, '').slice(0, 8);
+      let out = d.slice(0, 2);
+      if (d.length > 2) out += '-' + d.slice(2, 4);
+      if (d.length > 4) out += '-' + d.slice(4);
+      return out;
+    }
+    function cleanDob(raw) {                         // '' if left blank, 'YYYY-MM-DD', or null if not a real date
+      const v = String(raw).trim();
+      if (!v) return '';
+      const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(v);
+      if (!m) return null;
+      const day = +m[1], mon = +m[2], year = +m[3];
+      const dt = new Date(year, mon - 1, day);
+      const real = dt.getFullYear() === year && dt.getMonth() === mon - 1 && dt.getDate() === day;
+      if (!real || year < 1900 || dt > new Date()) return null;
+      return m[3] + '-' + m[2] + '-' + m[1];
+    }
+    dobEl.addEventListener('input', () => {
+      dobEl.value = formatDob(dobEl.value);
+      dobEl.classList.remove('bad');
+    });
+
     // 📧 邮箱注册逻辑
     document.getElementById('btn-register').onclick = async () => {
       const email = document.getElementById('reg-email').value;
       const password = document.getElementById('reg-password').value;
       const name = document.getElementById('reg-name').value;
       const phoneRaw = phoneEl.value;
-      const dob = document.getElementById('reg-dob').value;
+      const dobRaw = dobEl.value;
 
       if(!name || !phoneRaw || !email || !password) {
         showError("Please fill in all required fields.");
@@ -422,6 +445,12 @@
       if (!phone) {
         phoneEl.classList.add('bad');
         showError("Please enter a Malaysian mobile number, for example 012-345 6789 or 011-2345 6789.");
+        return;
+      }
+      const dob = cleanDob(dobRaw);
+      if (dob === null) {
+        dobEl.classList.add('bad');
+        showError("Please check your birthday. Use DD-MM-YYYY, for example 17-05-1990.");
         return;
       }
 
