@@ -27,7 +27,7 @@
     .input-field{width:100%;padding:12px;margin:6px 0;border:2px solid var(--ink);border-radius:12px;font:600 16px Nunito,sans-serif;background:#fff;outline:none}
     .input-field:focus,.btn:focus-visible,.btn-google:focus-visible{box-shadow:0 0 0 3px var(--pink)}
     .input-field.bad{border-color:#b3261e}
-    .field-hint{margin:-2px 4px 6px;font-size:12px;color:#6b5a4d}
+    .field-label{display:block;text-align:left;margin:10px 4px 0;font-size:13px;font-weight:800;color:#5b4b3f}
     #forgot-form{display:none}
     .verify{background:#E6D08A;border:3px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);padding:12px 14px;font-size:13px;font-weight:700;line-height:1.4}
     .verify b{overflow-wrap:anywhere}
@@ -169,9 +169,9 @@
     <!-- 邮箱注册表单 -->
     <div id="register-form">
       <input type="text" id="reg-name" class="input-field" placeholder="Full Name">
-      <input type="tel" id="reg-phone" class="input-field" placeholder="Mobile number, e.g. 012-345 6789" inputmode="numeric" autocomplete="tel-national">
-      <p class="field-hint" id="phone-hint">Malaysian mobile number. Start with 01, for example 012-345 6789 or 011-2345 6789. No need to type +60.</p>
-      <input type="date" id="reg-dob" class="input-field" title="Birthday">
+      <input type="tel" id="reg-phone" class="input-field" placeholder="Mobile, e.g. 012-345 6789" inputmode="numeric" autocomplete="tel-national">
+      <label class="field-label" for="reg-dob">Birthday (optional)</label>
+      <input type="date" id="reg-dob" class="input-field" style="margin-top:2px">
       <input type="email" id="reg-email" class="input-field" placeholder="Email Address">
       <input type="password" id="reg-password" class="input-field" placeholder="Create Password">
       <p class="hint">We use your details only to run your stamp card. You can delete everything under Settings, Remove my card.</p>
