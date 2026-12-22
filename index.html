@@ -168,8 +168,8 @@
     <!-- 邮箱注册表单 -->
     <div id="register-form">
       <input type="text" id="reg-name" class="input-field" placeholder="Full Name">
-      <input type="tel" id="reg-phone" class="input-field" placeholder="Mobile, e.g. 012-345 6789" inputmode="numeric" autocomplete="tel-national">
-      <input type="text" id="reg-dob" class="input-field" placeholder="Birthday (DD-MM-YYYY)" inputmode="numeric" autocomplete="off">
+      <input type="tel" id="reg-phone" class="input-field" placeholder="Phone Number" inputmode="numeric" autocomplete="tel-national">
+      <input type="text" id="reg-dob" class="input-field" placeholder="Birthday" inputmode="numeric" autocomplete="off">
       <input type="email" id="reg-email" class="input-field" placeholder="Email Address">
       <input type="password" id="reg-password" class="input-field" placeholder="Create Password">
       <p class="hint">We use your details only to run your stamp card. You can delete everything under Settings, Remove my card.</p>
@@ -428,6 +428,15 @@
       dobEl.value = formatDob(dobEl.value);
       dobEl.classList.remove('bad');
     });
+
+    // The box says what it is when idle, and shows the format once it is tapped
+    function hintOnFocus(el, idle, focused) {
+      el.placeholder = idle;
+      el.addEventListener('focus', () => { el.placeholder = focused; });
+      el.addEventListener('blur', () => { el.placeholder = idle; });
+    }
+    hintOnFocus(phoneEl, 'Phone Number', 'e.g. 012-345 6789');
+    hintOnFocus(dobEl, 'Birthday', 'DD-MM-YYYY');
 
     // 📧 邮箱注册逻辑
     document.getElementById('btn-register').onclick = async () => {
