@@ -27,6 +27,10 @@
     .input-field{width:100%;padding:12px;margin:6px 0;border:2px solid var(--ink);border-radius:12px;font:600 16px Nunito,sans-serif;background:#fff;outline:none}
     .input-field:focus,.btn:focus-visible,.btn-google:focus-visible{box-shadow:0 0 0 3px var(--pink)}
     .input-field.bad{border-color:#b3261e}
+    .dob-wrap{position:relative}
+    .dob-wrap .input-field{padding-right:52px}
+    .dob-icon{position:absolute;right:15px;top:50%;width:22px;height:22px;margin-top:-11px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+    .dob-picker{position:absolute;right:0;top:0;width:52px;height:100%;opacity:0;cursor:pointer;border:0;padding:0;font-size:16px}
     #forgot-form{display:none}
     .verify{background:#E6D08A;border:3px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);padding:12px 14px;font-size:13px;font-weight:700;line-height:1.4}
     .verify b{overflow-wrap:anywhere}
@@ -169,7 +173,11 @@
     <div id="register-form">
       <input type="text" id="reg-name" class="input-field" placeholder="Full Name">
       <input type="tel" id="reg-phone" class="input-field" placeholder="Phone Number" inputmode="numeric" autocomplete="tel-national">
-      <input type="text" id="reg-dob" class="input-field" placeholder="Birthday" inputmode="numeric" autocomplete="off">
+      <div class="dob-wrap">
+        <input type="text" id="reg-dob" class="input-field" placeholder="Birthday" inputmode="numeric" autocomplete="off">
+        <svg class="dob-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <input type="date" id="reg-dob-picker" class="dob-picker" aria-label="Pick your birthday from a calendar" min="1900-01-01" tabindex="-1">
+      </div>
       <input type="email" id="reg-email" class="input-field" placeholder="Email Address">
       <input type="password" id="reg-password" class="input-field" placeholder="Create Password">
       <p class="hint">We use your details only to run your stamp card. You can delete everything under Settings, Remove my card.</p>
@@ -406,6 +414,8 @@
 
     // 🎂 Birthday: typed as DD-MM-YYYY (dashes added for you), saved as YYYY-MM-DD for future birthday rewards
     const dobEl = document.getElementById('reg-dob');
+    const dobPicker = document.getElementById('reg-dob-picker');   // the calendar behind the icon
+    dobPicker.max = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     function formatDob(raw) {
       const d = String(raw).replace(/\D/g, '').slice(0, 8);
       let out = d.slice(0, 2);
@@ -426,6 +436,16 @@
     }
     dobEl.addEventListener('input', () => {
       dobEl.value = formatDob(dobEl.value);
+      dobEl.classList.remove('bad');
+      dobPicker.value = cleanDob(dobEl.value) || '';          // keep the calendar on the typed date
+    });
+    dobPicker.addEventListener('click', () => {               // desktop browsers need an explicit open
+      try { if (dobPicker.showPicker) dobPicker.showPicker(); } catch (e) { /* the browser already opened it */ }
+    });
+    dobPicker.addEventListener('change', () => {              // picked from the calendar: YYYY-MM-DD -> DD-MM-YYYY
+      const v = dobPicker.value;
+      if (!v) return;
+      dobEl.value = v.slice(8, 10) + '-' + v.slice(5, 7) + '-' + v.slice(0, 4);
       dobEl.classList.remove('bad');
     });
 
