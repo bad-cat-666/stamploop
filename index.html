@@ -26,6 +26,8 @@
     .divider::before{margin-right:12px}.divider::after{margin-left:12px}
     .input-field{width:100%;padding:12px;margin:6px 0;border:2px solid var(--ink);border-radius:12px;font:600 16px Nunito,sans-serif;background:#fff;outline:none}
     .input-field:focus,.btn:focus-visible,.btn-google:focus-visible{box-shadow:0 0 0 3px var(--pink)}
+    .input-field.bad{border-color:#b3261e}
+    .field-hint{margin:-2px 4px 6px;font-size:12px;color:#6b5a4d}
     .switch-link{color:#5d6135;font-weight:800;font-size:14px;cursor:pointer;text-decoration:underline}
     #register-form{display:none}
     #auth-error{color:#b3261e;font-size:13px;margin-top:14px;display:none}
@@ -147,7 +149,8 @@
     <!-- 邮箱注册表单 -->
     <div id="register-form">
       <input type="text" id="reg-name" class="input-field" placeholder="Full Name">
-      <input type="tel" id="reg-phone" class="input-field" placeholder="Phone Number">
+      <input type="tel" id="reg-phone" class="input-field" placeholder="Mobile number, e.g. 012-345 6789" inputmode="numeric" autocomplete="tel-national">
+      <p class="field-hint" id="phone-hint">Malaysian mobile number. Start with 01, for example 012-345 6789 or 011-2345 6789. No need to type +60.</p>
       <input type="date" id="reg-dob" class="input-field" title="Birthday">
       <input type="email" id="reg-email" class="input-field" placeholder="Email Address">
       <input type="password" id="reg-password" class="input-field" placeholder="Create Password">
@@ -333,16 +336,47 @@
     };
     if (window.google?.accounts?.id) window.onGoogleLibraryLoad();
 
+    // 📱 Malaysian mobile numbers: 01x-xxx xxxx (10 digits) or 011-xxxx xxxx (11 digits)
+    const phoneEl = document.getElementById('reg-phone');
+    function phoneDigits(raw) {
+      let d = String(raw).replace(/\D/g, '');       // keep digits only
+      if (d.startsWith('60')) d = d.slice(1);       // +60 12... or 6012... becomes 012...
+      if (d.startsWith('1')) d = '0' + d;           // typed 12... without the 0
+      return d.slice(0, 11);
+    }
+    function formatMyPhone(d) {
+      const long = d.startsWith('011') || d.length === 11;   // 4 + 4 layout
+      const cut = long ? 7 : 6;
+      let out = d.slice(0, 3);
+      if (d.length > 3) out += '-' + d.slice(3, cut);
+      if (d.length > cut) out += ' ' + d.slice(cut);
+      return out;
+    }
+    function cleanMyPhone(raw) {                    // "+60..." or null if not valid
+      const d = phoneDigits(raw);
+      return /^(011\d{8}|01[02-9]\d{7,8})$/.test(d) ? '+60' + d.slice(1) : null;
+    }
+    phoneEl.addEventListener('input', () => {
+      phoneEl.value = formatMyPhone(phoneDigits(phoneEl.value));
+      phoneEl.classList.remove('bad');
+    });
+
     // 📧 邮箱注册逻辑
     document.getElementById('btn-register').onclick = async () => {
       const email = document.getElementById('reg-email').value;
       const password = document.getElementById('reg-password').value;
       const name = document.getElementById('reg-name').value;
-      const phone = document.getElementById('reg-phone').value;
+      const phoneRaw = phoneEl.value;
       const dob = document.getElementById('reg-dob').value;
 
-      if(!name || !phone || !email || !password) {
+      if(!name || !phoneRaw || !email || !password) {
         showError("Please fill in all required fields.");
+        return;
+      }
+      const phone = cleanMyPhone(phoneRaw);
+      if (!phone) {
+        phoneEl.classList.add('bad');
+        showError("Please enter a Malaysian mobile number, for example 012-345 6789 or 011-2345 6789.");
         return;
       }
 
